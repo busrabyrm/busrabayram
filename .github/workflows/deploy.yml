@@ -43,11 +43,22 @@ jobs:
         env:
           JEKYLL_ENV: production
 
+      
       - name: Verify build output
         run: |
+          echo "Generated website files:"
+          find _site -maxdepth 4 -type f | sort
+
+          if [ ! -f _site/index.html ]; then
+            echo "::error::index.html is missing"
+          fi
+
+          if [ ! -s _site/assets/css/main.css ]; then
+            echo "::error::main.css is missing or empty"
+          fi
+
           test -f _site/index.html
           test -s _site/assets/css/main.css
-          echo "Required website files exist."
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
