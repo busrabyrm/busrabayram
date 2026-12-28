@@ -1,0 +1,470 @@
+---
+layout: archive
+title: "Publications"
+permalink: /publications/
+author_profile: true
+---
+
+
+
+
+{% include base_path %}
+
+
+<!-- ========================================
+     Publication Collections
+     ======================================== -->
+
+{% assign journal_posts = site.publications
+   | where: "category", "manuscripts" %}
+
+{% assign conference_posts = site.publications
+   | where: "category", "conferences" %}
+
+{% assign submitted_posts = site.publications
+   | where: "category", "submitted"
+   | sort: "date"
+   | reverse %}
+
+{% assign published_posts = site.publications
+   | where_exp: "post", "post.category != 'submitted'"
+   | sort: "date"
+   | reverse %}
+
+{% assign year_groups = published_posts
+   | group_by_exp: "post", "post.date | date: '%Y'" %}
+
+
+<div class="academic-publications">
+
+
+  <!-- ========================================
+       Introduction
+       ======================================== -->
+
+  <div class="publications-intro">
+
+    <p>
+      A collection of my research publications, including
+      peer-reviewed journal articles and conference papers.
+    </p>
+
+    {% if site.author.googlescholar %}
+
+      <a class="scholar-link"
+         href="{{ site.author.googlescholar }}"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <i class="ai ai-google-scholar ai-fw"
+           aria-hidden="true"></i>
+
+        View Google Scholar Profile
+
+        <i class="fas fa-external-link-alt"
+           aria-hidden="true"></i>
+
+      </a>
+
+    {% endif %}
+
+  </div>
+
+
+  <!-- ========================================
+       Publication Statistics
+       ======================================== -->
+
+  <div class="publication-stats">
+
+    <div class="publication-stat">
+
+      <span class="publication-stat-number">
+        {{ published_posts.size }}
+      </span>
+
+      <span class="publication-stat-label">
+        Publications
+      </span>
+
+    </div>
+
+
+    <div class="publication-stat">
+
+      <span class="publication-stat-number">
+        {{ journal_posts.size }}
+      </span>
+
+      <span class="publication-stat-label">
+        Journal Articles
+      </span>
+
+    </div>
+
+
+    <div class="publication-stat">
+
+      <span class="publication-stat-number">
+        {{ conference_posts.size }}
+      </span>
+
+      <span class="publication-stat-label">
+        Conference Papers
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================
+       Category Filters
+       ======================================== -->
+
+  <div class="publication-filters"
+       role="group"
+       aria-label="Filter publications">
+
+    <button type="button"
+            class="publication-filter active"
+            data-filter="all"
+            aria-pressed="true">
+
+      All Publications
+
+      <span class="filter-count">
+        {{ published_posts.size }}
+      </span>
+
+    </button>
+
+
+    {% if journal_posts.size > 0 %}
+
+      <button type="button"
+              class="publication-filter"
+              data-filter="manuscripts"
+              aria-pressed="false">
+
+        Journal Articles
+
+        <span class="filter-count">
+          {{ journal_posts.size }}
+        </span>
+
+      </button>
+
+    {% endif %}
+
+
+    {% if conference_posts.size > 0 %}
+
+      <button type="button"
+              class="publication-filter"
+              data-filter="conferences"
+              aria-pressed="false">
+
+        Conference Papers
+
+        <span class="filter-count">
+          {{ conference_posts.size }}
+        </span>
+
+      </button>
+
+    {% endif %}
+
+
+    {% if submitted_posts.size > 0 %}
+
+      <button type="button"
+              class="publication-filter"
+              data-filter="submitted"
+              aria-pressed="false">
+
+        Under Review
+
+        <span class="filter-count">
+          {{ submitted_posts.size }}
+        </span>
+
+      </button>
+
+    {% endif %}
+
+  </div>
+
+
+  <!-- ========================================
+       Published Articles by Year
+       ======================================== -->
+
+  <div class="published-list">
+
+    {% for year in year_groups %}
+
+      <section class="publication-year-group">
+
+        <h2 class="publication-year">
+          {{ year.name }}
+        </h2>
+
+
+        {% for post in year.items %}
+
+          <article class="publication-item"
+                   data-category="{{ post.category }}">
+
+
+            <!-- Publication Type -->
+
+            <div class="publication-type">
+
+              {% case post.category %}
+
+                {% when "manuscripts" %}
+                  Journal Article
+
+                {% when "conferences" %}
+                  Conference Paper
+
+                {% else %}
+                  Publication
+
+              {% endcase %}
+
+            </div>
+
+
+            <!-- Publication Title -->
+
+            <h3 class="publication-title">
+              {{ post.title }}
+            </h3>
+
+
+            <!-- Citation -->
+
+            {% if post.citation %}
+
+              <div class="publication-citation">
+
+                {{ post.citation }}
+
+              </div>
+
+            {% elsif post.venue %}
+
+              <div class="publication-citation">
+                <em>{{ post.venue }}</em>
+                {% if post.date %}
+                  &middot; {{ post.date | date: "%Y" }}
+                {% endif %}
+              </div>
+
+            {% endif %}
+
+
+            <!-- Publication Links -->
+
+            <div class="publication-links">
+
+
+              {% if post.paperurl %}
+
+                <a class="publication-link"
+                   href="{{ post.paperurl }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                  <i class="fas fa-external-link-alt"
+                     aria-hidden="true"></i>
+
+                  Publisher
+
+                </a>
+
+              {% endif %}
+
+
+              {% if post.doi %}
+
+                {% if post.doi contains "://" %}
+                  {% assign doi_url = post.doi %}
+                {% else %}
+                  {% assign doi_url = post.doi
+                     | prepend: "https://doi.org/" %}
+                {% endif %}
+
+                <a class="publication-link"
+                   href="{{ doi_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                  <i class="fas fa-link"
+                     aria-hidden="true"></i>
+
+                  DOI
+
+                </a>
+
+              {% endif %}
+
+
+              {% if post.pdfurl %}
+
+                {% assign pdf_url = post.pdfurl %}
+
+                {% unless pdf_url contains "://" %}
+                  {% assign pdf_url = pdf_url | relative_url %}
+                {% endunless %}
+
+                <a class="publication-link"
+                   href="{{ pdf_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                  <i class="fas fa-file-pdf"
+                     aria-hidden="true"></i>
+
+                  PDF
+
+                </a>
+
+              {% endif %}
+
+
+              {% if post.bibtexurl %}
+
+                {% assign bib_url = post.bibtexurl %}
+
+                {% unless bib_url contains "://" %}
+                  {% assign bib_url = bib_url | relative_url %}
+                {% endunless %}
+
+                <a class="publication-link"
+                   href="{{ bib_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                  <i class="fas fa-quote-right"
+                     aria-hidden="true"></i>
+
+                  BibTeX
+
+                </a>
+
+              {% endif %}
+
+
+            </div>
+
+          </article>
+
+        {% endfor %}
+
+      </section>
+
+    {% endfor %}
+
+  </div>
+
+
+  <!-- ========================================
+       Submitted / Under Review
+       ======================================== -->
+
+  {% if submitted_posts.size > 0 %}
+
+    <section class="submitted-section" hidden>
+
+      <h2 class="submitted-heading">
+        Submitted / Under Review
+      </h2>
+
+
+      {% for post in submitted_posts %}
+
+        <article class="publication-item"
+                 data-category="submitted">
+
+          <div class="publication-type">
+            Under Review
+          </div>
+
+          <h3 class="publication-title">
+            {{ post.title }}
+          </h3>
+
+
+          {% if post.citation %}
+
+            <div class="publication-citation">
+
+              {{ post.citation }}
+
+            </div>
+
+          {% endif %}
+
+
+          <div class="publication-links">
+
+            {% if post.paperurl %}
+
+              <a class="publication-link"
+                 href="{{ post.paperurl }}"
+                 target="_blank"
+                 rel="noopener noreferrer">
+
+                <i class="fas fa-external-link-alt"
+                   aria-hidden="true"></i>
+
+                Paper
+
+              </a>
+
+            {% endif %}
+
+
+            {% if post.pdfurl %}
+
+              {% assign pdf_url = post.pdfurl %}
+
+              {% unless pdf_url contains "://" %}
+                {% assign pdf_url = pdf_url | relative_url %}
+              {% endunless %}
+
+              <a class="publication-link"
+                 href="{{ pdf_url }}"
+                 target="_blank"
+                 rel="noopener noreferrer">
+
+                <i class="fas fa-file-pdf"
+                   aria-hidden="true"></i>
+
+                PDF
+
+              </a>
+
+            {% endif %}
+
+          </div>
+
+        </article>
+
+      {% endfor %}
+
+    </section>
+
+  {% endif %}
+
+</div>
+
+
+<!-- ========================================
+     Interactive Publication Filtering
+     ======================================== -->
+
+<script defer src="{{ '/assets/js/publication-filter.js' | relative_url }}"></script>

@@ -1,0 +1,201 @@
+---
+layout: single
+permalink: /index.html
+title: "About Me"
+author_profile: true
+redirect_from:
+  - /about.html
+---
+
+
+
+
+<div class="academic-home">
+
+  <!-- ========================================
+       About Me
+       ======================================== -->
+
+  <div class="about-intro">
+
+    <div class="research-tagline">
+      Wireless Communications &middot;
+      Integrated Sensing and Communication &middot;
+      Networked Systems
+    </div>
+
+    <p>
+      I am a Research Assistant and Ph.D. student in
+      Computer Engineering at
+      <a href="https://www.itu.edu.tr/en">
+        Istanbul Technical University (ITU)
+      </a>,
+      and a member of the
+      <a href="https://ants.itu.edu.tr/">
+        ANTS Research Group
+      </a>
+      (Ad-hoc Networks &amp; Systems).
+    </p>
+
+    <p>
+      My research focuses on wireless communication systems,
+      Integrated Sensing and Communication (ISAC),
+      aerial networks, and adaptive communication technologies.
+      I am particularly interested in the integration of sensing
+      and communication capabilities into next-generation
+      wireless networks.
+    </p>
+
+  </div>
+
+
+  <!-- ========================================
+       Research Interests
+       ======================================== -->
+
+  <section class="home-section">
+
+    <h2>Research Interests</h2>
+
+    <div class="research-grid">
+
+      <div class="research-item">
+        <i class="fas fa-broadcast-tower research-icon"
+           aria-hidden="true"></i>
+
+        <div class="research-title">
+          Integrated Sensing and Communication
+        </div>
+
+        <div class="research-subtitle">
+          ISAC
+        </div>
+      </div>
+
+
+      <div class="research-item">
+        <i class="fas fa-plane research-icon"
+           aria-hidden="true"></i>
+
+        <div class="research-title">
+          Aerial and UAV Communications
+        </div>
+
+        <div class="research-subtitle">
+          Aerial Networks
+        </div>
+      </div>
+
+
+      <div class="research-item">
+        <i class="fas fa-network-wired research-icon"
+           aria-hidden="true"></i>
+
+        <div class="research-title">
+          Multi-Static ISAC Networks
+        </div>
+
+        <div class="research-subtitle">
+          Distributed Systems
+        </div>
+      </div>
+
+
+      <div class="research-item">
+        <i class="fas fa-satellite-dish research-icon"
+           aria-hidden="true"></i>
+
+        <div class="research-title">
+          Software-Defined Radio
+        </div>
+
+        <div class="research-subtitle">
+          SDR
+        </div>
+      </div>
+
+
+      <div class="research-item">
+        <i class="fas fa-sliders-h research-icon"
+           aria-hidden="true"></i>
+
+        <div class="research-title">
+          Adaptive Communication Systems
+        </div>
+
+        <div class="research-subtitle">
+          Wireless Networks
+        </div>
+      </div>
+
+
+      <div class="research-item">
+        <i class="fas fa-wifi research-icon"
+           aria-hidden="true"></i>
+
+        <div class="research-title">
+          ISAC-Assisted Wi-Fi
+        </div>
+
+        <div class="research-subtitle">
+          Next-generation Wi-Fi
+        </div>
+      </div>
+
+    </div>
+
+    <a class="section-link"
+       href="{{ '/research/' | relative_url }}">
+      Explore my research &rarr;
+    </a>
+
+  </section>
+
+
+  <!-- ========================================
+       Recent Publications
+       ======================================== -->
+
+  <section class="home-section">
+
+    <h2>Recent Publications</h2>
+
+    {% assign recent_publications = site.publications
+      | where_exp: "pub", "pub.category != 'submitted'"
+      | sort: "date"
+      | reverse %}
+
+    {% for pub in recent_publications limit:3 %}
+
+      <div class="home-publication">
+
+        <div class="home-publication-title">
+          <a href="{{ pub.url | relative_url }}">
+            {{ pub.title }}
+          </a>
+        </div>
+
+        <div class="home-publication-meta">
+
+          {% if pub.venue %}
+            {{ pub.venue }}
+          {% endif %}
+
+          {% if pub.date %}
+            &middot; {{ pub.date | date: "%Y" }}
+          {% endif %}
+
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+    <a class="section-link"
+       href="{{ '/publications/' | relative_url }}">
+      View all publications &rarr;
+    </a>
+
+  </section>
+
+</div>
