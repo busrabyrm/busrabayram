@@ -1,0 +1,129 @@
+
+.cv-section {
+    max-width: 1000px;
+    margin: 0 0 36px !important;
+}
+
+.cv-section h2 {
+    color: #315e85 !important;
+    font-size: 22px !important;
+    font-weight: 650 !important;
+    border-bottom: 2px solid #315e85 !important;
+    padding-bottom: 10px !important;
+    margin: 0 0 12px !important;
+}
+
+.cv-section .cv-entry {
+    display: grid !important;
+    grid-template-columns: 150px minmax(0, 1fr) !important;
+    align-items: start;
+    gap: 24px;
+    padding: 18px 12px !important;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.22);
+}
+
+.cv-section .cv-entry:last-child {
+    border-bottom: none;
+}
+
+.cv-section .cv-entry:hover {
+    background: rgba(128, 128, 128, 0.05);
+}
+
+.cv-section .cv-date {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #315e85 !important;
+    line-height: 1.8;
+}
+
+.cv-section .cv-title {
+    font-size: 16px !important;
+    font-weight: 650 !important;
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+.cv-section .cv-meta {
+    font-size: 14px !important;
+    line-height: 1.7;
+    opacity: 0.9;
+}
+
+.cv-section .cv-detail {
+    font-size: 13px !important;
+    line-height: 1.7;
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+.cv-section a {
+    color: #315e85;
+    text-decoration: none !important;
+}
+
+.cv-section a:hover {
+    text-decoration: underline !important;
+}
+
+.cv-section .cv-skills {
+    border: 1px solid rgba(128, 128, 128, 0.22);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 16px;
+}
+
+.cv-section .cv-skill {
+    display: grid !important;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 20px;
+    padding: 14px 18px;
+    font-size: 14px !important;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+.cv-section .cv-skill:last-child {
+    border-bottom: none;
+}
+
+.cv-section .cv-skill:nth-child(odd) {
+    background: rgba(128, 128, 128, 0.05);
+}
+
+.cv-section .cv-skill-label {
+    color: #315e85;
+    font-weight: 600;
+}
+
+.cv-section .cv-date:empty {
+    display: none;
+}
+
+.cv-section .cv-date:empty + div {
+    grid-column: 1 / -1;
+}
+
+html[data-theme="dark"] .cv-section h2,
+html[data-theme="dark"] .cv-section .cv-date,
+html[data-theme="dark"] .cv-section .cv-skill-label,
+html[data-theme="dark"] .cv-section a {
+    color: #91b9df !important;
+}
+
+@media (max-width: 768px) {
+    .cv-section .cv-entry,
+    .cv-section .cv-skill {
+        grid-template-columns: 1fr !important;
+        gap: 5px;
+    }
+
+    .cv-section h2 {
+        font-size: 19px !important;
+    }
+}
+
+@media print {
+    .cv-section .cv-entry {
+        break-inside: avoid;
+    }
+}
