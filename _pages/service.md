@@ -8,32 +8,6 @@ author_profile: true
 
 <div class="academic-service">
 
-  <p class="service-intro">
-    Contributions to the scientific community through
-    technical program committee memberships and
-    institutional service at Istanbul Technical University.
-  </p>
-
-  <!-- Service Overview -->
-
-  <div class="service-stats">
-
-    <div class="service-stat">
-      <i class="fas fa-users service-stat-icon"
-         aria-hidden="true"></i>
-      <span class="service-stat-number">6</span>
-      <span class="service-stat-label">TPC Memberships</span>
-    </div>
-
-    <div class="service-stat">
-      <i class="fas fa-university service-stat-icon"
-         aria-hidden="true"></i>
-      <span class="service-stat-number">2</span>
-      <span class="service-stat-label">Faculty Committees</span>
-    </div>
-
-  </div>
-
 
   <!-- Technical Program Committee Memberships -->
 
