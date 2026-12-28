@@ -201,8 +201,8 @@ redirect_from:
 
     <p>
       My research focuses on wireless communication systems,
-      Integrated Sensing and Communication (ISAC),
-      aerial networks, and adaptive communication technologies.
+      Unmanned Aerial Vehicle (UAV) Networks,
+      Integrated Sensing and Communication (ISAC) and adaptive communication technologies.
       I am particularly interested in the integration of sensing
       and communication capabilities into next-generation
       wireless networks.
