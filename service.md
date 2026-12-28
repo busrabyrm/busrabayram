@@ -20,7 +20,6 @@ author_profile: true
 
     <div class="tpc-year-group">
 
-      <h3 class="tpc-year-heading">2026</h3>
 
       <div class="service-list">
 
@@ -53,7 +52,6 @@ author_profile: true
 
     <div class="tpc-year-group">
 
-      <h3 class="tpc-year-heading">2025</h3>
 
       <div class="service-list">
 
@@ -158,7 +156,6 @@ author_profile: true
 
     <div class="tpc-year-group">
 
-      <h3 class="tpc-year-heading">Other Memberships</h3>
 
       <div class="service-list">
 
