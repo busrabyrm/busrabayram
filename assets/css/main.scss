@@ -1,12 +1,26 @@
+
 ---
 ---
 
 /*
- * This file controls what is imported from /_sass
+ * Academic Website
+ * Büşra Bayram
  *
- * Note that the files are processed in the order they are imported, so they are partly
-   sorted by the dependencies. Also, the first two lines of the file are required by Jekyll.
+ * Original AcademicPages imports
+ * followed by custom design overrides.
  */
+
+
+/* ==========================================
+   1. Google Fonts
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+/* ==========================================
+   2. AcademicPages Theme Imports
+   ========================================== */
 
 @import
     "vendor/breakpoint/breakpoint",
@@ -37,3 +51,666 @@
     "layout/sidebar",
     "layout/json_cv"
 ;
+
+
+/* ==========================================
+   3. Custom Design Variables
+   ========================================== */
+
+:root {
+
+    --academic-primary: #17283e;
+    --academic-accent: #315e85;
+    --academic-secondary: #516174;
+
+    --academic-surface: #f4f7fa;
+    --academic-background: #ffffff;
+    --academic-border: #dfe5eb;
+
+    --academic-font:
+        "Inter",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    --academic-radius: 8px;
+
+    --academic-transition: 180ms ease;
+
+}
+
+
+/* ==========================================
+   4. Global Typography
+   ========================================== */
+
+html {
+
+    font-size: 16px;
+
+    scroll-behavior: smooth;
+
+}
+
+body {
+
+    font-family: var(--academic-font);
+
+    font-size: 1rem;
+
+    line-height: 1.75;
+
+    font-weight: 400;
+
+    -webkit-font-smoothing: antialiased;
+
+    -moz-osx-font-smoothing: grayscale;
+
+}
+
+button,
+input,
+textarea,
+select {
+
+    font-family: var(--academic-font);
+
+}
+
+p {
+
+    line-height: 1.75;
+
+}
+
+
+/* ==========================================
+   5. Headings
+   ========================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+
+    font-family: var(--academic-font);
+
+    letter-spacing: -0.025em;
+
+    line-height: 1.35;
+
+}
+
+h1 {
+
+    font-size: 2rem;
+
+    font-weight: 700;
+
+}
+
+h2 {
+
+    font-size: 1.45rem;
+
+    font-weight: 650;
+
+}
+
+h3 {
+
+    font-size: 1.15rem;
+
+    font-weight: 600;
+
+}
+
+h4 {
+
+    font-size: 1rem;
+
+    font-weight: 600;
+
+}
+
+
+/* ==========================================
+   6. Website Layout
+   ========================================== */
+
+#main {
+
+    max-width: 1440px;
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+}
+
+.page__content {
+
+    font-size: 1rem;
+
+    line-height: 1.75;
+
+}
+
+.page__title {
+
+    font-size: 2rem;
+
+    font-weight: 700;
+
+    letter-spacing: -0.035em;
+
+    margin-bottom: 1.6rem;
+
+}
+
+.page__content h2 {
+
+    margin-top: 2rem;
+
+    margin-bottom: 1.2rem;
+
+}
+
+.page__content p {
+
+    margin-bottom: 1.1rem;
+
+}
+
+
+/* ==========================================
+   7. Links
+   ========================================== */
+
+.page__content a,
+.archive a {
+
+    color: var(--academic-accent);
+
+    text-underline-offset: 3px;
+
+    transition: color var(--academic-transition);
+
+}
+
+.page__content a:hover,
+.archive a:hover {
+
+    text-decoration: underline;
+
+}
+
+a:focus-visible,
+button:focus-visible {
+
+    outline: 2px solid var(--academic-accent);
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==========================================
+   8. Masthead / Navigation
+   ========================================== */
+
+.masthead {
+
+    border-bottom:
+        1px solid var(--academic-border);
+
+}
+
+.masthead__inner-wrap {
+
+    max-width: 1440px;
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+    padding-top: 1rem;
+
+    padding-bottom: 1rem;
+
+}
+
+.masthead__menu {
+
+    font-family: var(--academic-font);
+
+}
+
+.greedy-nav {
+
+    font-family: var(--academic-font);
+
+}
+
+.greedy-nav a {
+
+    font-size: 0.9rem;
+
+    font-weight: 500;
+
+    transition: color var(--academic-transition);
+
+}
+
+.greedy-nav a:hover {
+
+    color: var(--academic-accent);
+
+}
+
+.greedy-nav .visible-links a::before {
+
+    height: 2px;
+
+    background: var(--academic-accent);
+
+}
+
+.masthead__menu-item--lg a {
+
+    font-size: 1.15rem;
+
+    font-weight: 700;
+
+    letter-spacing: -0.025em;
+
+}
+
+.greedy-nav .hidden-links {
+
+    border-radius: var(--academic-radius);
+
+}
+
+
+/* ==========================================
+   9. Author Profile Sidebar
+   ========================================== */
+
+.sidebar {
+
+    font-family: var(--academic-font);
+
+}
+
+.author__avatar img {
+
+    border-radius: 10px;
+
+    object-fit: contain;
+
+}
+
+.author__name {
+
+    font-size: 1.15rem;
+
+    font-weight: 700;
+
+    letter-spacing: -0.025em;
+
+}
+
+.author__bio {
+
+    font-size: 0.82rem;
+
+    line-height: 1.65;
+
+}
+
+.author__urls {
+
+    font-size: 0.8rem;
+
+}
+
+.author__urls li {
+
+    line-height: 1.6;
+
+}
+
+.author__urls a {
+
+    transition: color var(--academic-transition);
+
+}
+
+.author__urls a:hover {
+
+    color: var(--academic-accent);
+
+    text-decoration: none;
+
+}
+
+
+/* ==========================================
+   10. Archive and Publication Entries
+   ========================================== */
+
+.archive__item {
+
+    padding-bottom: 1.2rem;
+
+}
+
+.archive__item-title {
+
+    font-family: var(--academic-font);
+
+    font-size: 1.15rem;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+}
+
+.archive__item-title a {
+
+    text-decoration: none;
+
+}
+
+.archive__item-title a:hover {
+
+    color: var(--academic-accent);
+
+}
+
+.archive__item-excerpt {
+
+    font-size: 0.9rem;
+
+    line-height: 1.7;
+
+}
+
+
+/* ==========================================
+   11. Buttons
+   ========================================== */
+
+.btn {
+
+    font-family: var(--academic-font);
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    border-radius: 6px;
+
+    transition:
+        color var(--academic-transition),
+        background-color var(--academic-transition),
+        border-color var(--academic-transition);
+
+}
+
+.btn--primary {
+
+    background-color: var(--academic-accent);
+
+    color: #ffffff;
+
+}
+
+.btn--primary:hover {
+
+    background-color: #244764;
+
+    color: #ffffff;
+
+}
+
+
+/* ==========================================
+   12. Tables
+   ========================================== */
+
+table {
+
+    font-family: var(--academic-font);
+
+    font-size: 0.9rem;
+
+}
+
+thead {
+
+    font-weight: 600;
+
+}
+
+th,
+td {
+
+    padding: 0.75rem;
+
+}
+
+
+/* ==========================================
+   13. Images
+   ========================================== */
+
+.page__content img {
+
+    max-width: 100%;
+
+    height: auto;
+
+}
+
+figure img {
+
+    border-radius: var(--academic-radius);
+
+}
+
+figcaption {
+
+    font-family: var(--academic-font);
+
+    font-size: 0.8rem;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==========================================
+   14. Horizontal Dividers
+   ========================================== */
+
+hr {
+
+    border: 0;
+
+    border-top:
+        1px solid var(--academic-border);
+
+    margin: 2rem 0;
+
+}
+
+
+/* ==========================================
+   15. Footer
+   ========================================== */
+
+.page__footer {
+
+    border-top:
+        1px solid var(--academic-border);
+
+    font-family: var(--academic-font);
+
+    font-size: 0.8rem;
+
+}
+
+.page__footer-copyright {
+
+    font-size: 0.75rem;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==========================================
+   16. Desktop Improvements
+   ========================================== */
+
+@media (min-width: 1024px) {
+
+    #main {
+
+        padding-top: 2rem;
+
+    }
+
+    .page__title {
+
+        font-size: 2rem;
+
+    }
+
+    .sidebar {
+
+        padding-top: 0.5rem;
+
+    }
+
+    .academic-author .author__avatar img {
+
+        width: 100%;
+
+        max-width: 210px;
+
+    }
+
+}
+
+
+/* ==========================================
+   17. Mobile Improvements
+   ========================================== */
+
+@media (max-width: 767px) {
+
+    html {
+
+        font-size: 15px;
+
+    }
+
+    .page__title {
+
+        font-size: 1.65rem;
+
+    }
+
+    h2 {
+
+        font-size: 1.3rem;
+
+    }
+
+    .masthead__inner-wrap {
+
+        padding-top: 0.75rem;
+
+        padding-bottom: 0.75rem;
+
+    }
+
+    .page__content {
+
+        line-height: 1.7;
+
+    }
+
+}
+
+
+/* ==========================================
+   18. Dark Theme Accent Colors
+   ========================================== */
+
+html[data-theme="dark"] {
+
+    --academic-primary: #e5edf5;
+
+    --academic-accent: #91bce2;
+
+    --academic-secondary: #a9b8c9;
+
+    --academic-surface: #202a36;
+
+    --academic-background: #151c25;
+
+    --academic-border: #354252;
+
+    --global-border-color: #354252;
+
+}
+
+html[data-theme="dark"] .academic-home {
+
+    --accent: var(--academic-accent);
+
+}
+
+html[data-theme="dark"] .academic-author {
+
+    --profile-accent: var(--academic-accent);
+
+}
+
+
+/* ==========================================
+   19. Accessibility
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior: auto;
+
+    }
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: 0.01ms !important;
+
+        transition-duration: 0.01ms !important;
+
+    }
+
+}
+
+
+/* ==========================================
+   End of Custom Academic Design
+   ========================================== */
