@@ -5,6 +5,13 @@ permalink: /cv/
 author_profile: true
 ---
 
+<link rel="stylesheet" href="{{ '/assets/css/cv.css' | relative_url }}">
+
+<div class="cv-section">
+
+<h2>Education</h2>
+
+
 <style>
   .cv-section {
     margin-bottom: 2.8rem;
