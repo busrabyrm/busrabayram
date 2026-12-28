@@ -181,9 +181,9 @@ redirect_from:
   <div class="about-intro">
 
     <div class="research-tagline">
+      Unmanned Aerial Vehicle (UAV) Networks;
       Wireless Communications &middot;
-      Integrated Sensing and Communication &middot;
-      Networked Systems
+      Integrated Sensing and Communication &middot
     </div>
 
     <p>
