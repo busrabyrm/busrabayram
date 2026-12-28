@@ -21,7 +21,7 @@ author_profile: true
         Istanbul Technical University
       </a>
     </div>
-    <div class="cv-detail">Qualifying Exam Stage</div>
+    <div class="cv-detail">PhD Candidate</div>
   </div>
 </div>
 
