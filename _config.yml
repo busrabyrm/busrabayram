@@ -15,7 +15,7 @@ name: &name "Büşra Bayram"
 description: "Büşra Bayram — Research Assistant and Ph.D. Student in Computer Engineering at Istanbul Technical University"
 
 url: "https://busrabyrm.github.io"
-baseurl: "/busrabayram"
+baseurl: "/busrabayram" 
 
 #url: "https://web.itu.edu.tr"
 #baseurl: "/bayram22"
