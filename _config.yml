@@ -1,171 +1,198 @@
+
 # Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your entire site.
+# Büşra Bayram — Academic Website
 
+# ==================================================
 # Basic Site Settings
-locale                   : "en-US"
-site_theme               : "default"
-title                    : "Büşra Bayram"
-title_separator          : "-"
-name                     : &name "Büşra Bayram"
-description              : "Büşra Bayram — Research Assistant and Ph.D. Student in Computer Engineering at Istanbul Technical University"
+# ==================================================
 
-url                      : "https://web.itu.edu.tr"
-baseurl                  : "/bayram22"
+locale: "en-US"
+site_theme: "default"
+title: "Büşra Bayram"
+title_separator: "|"
+name: &name "Büşra Bayram"
 
-# GitHub source repository
-repository               : "busrabyrm/busrabayram"
+description: "Büşra Bayram — Research Assistant and Ph.D. Student in Computer Engineering at Istanbul Technical University"
+
+url: "https://web.itu.edu.tr"
+baseurl: "/bayram22"
+
+repository: "busrabyrm/busrabayram"
 
 
+# ==================================================
 # Site Author
+# ==================================================
+
 author:
+
   # Biographic information
-  avatar           : "profile.png"
-  name             : "Büşra Bayram"
-  pronouns         :
-  bio              : "Research Assistant | Ph.D. Student | Computer Engineer"
-  location         : "Istanbul, Türkiye"
-  employer         : "Istanbul Technical University"
-  uri              : "https://web.itu.edu.tr/bayram22/"
-  email            : "bayram22@itu.edu.tr"
+  avatar: "profile.png"
+  name: "Büşra Bayram"
+  pronouns:
+  bio: "Research Assistant & Ph.D. Student in Computer Engineering"
+  location: "Istanbul, Türkiye"
+  employer: "Istanbul Technical University"
+  uri: "https://web.itu.edu.tr/bayram22/"
+  email: "bayram22@itu.edu.tr"
 
   # Academic websites
-  academia         :
-  arxiv            :
-  googlescholar    : "https://scholar.google.com/citations?user=la2H3tAAAAAJ&hl=tr"
-  inspire-hep      :
-  impactstory      :
-  orcid            :
-  semantic         :
-  ssrn             :
-  pubmed           :
-  researchgate     :
-  scopus           :
-  zotero           :
+  academia:
+  arxiv:
+  googlescholar: "https://scholar.google.com/citations?user=la2H3tAAAAAJ&hl=en"
+  inspire-hep:
+  impactstory:
+  orcid:
+  semantic:
+  ssrn:
+  pubmed:
+  researchgate:
+  scopus:
+  zotero:
 
   # Repositories and software development
-  bitbucket        :
-  codepen          :
-  dribbble         :
-  github           : "busrabyrm"
-  kaggle           :
-  stackoverflow    :
+  bitbucket:
+  codepen:
+  dribbble:
+  github: "busrabyrm"
+  kaggle:
+  stackoverflow:
 
   # Social media
-  artstation       :
-  bluesky          :
-  facebook         :
-  flickr           :
-  foursquare       :
-  goodreads        :
-  google_plus      :
-  keybase          :
-  instagram        :
-  lastfm           :
-  linkedin         : "busrabyrm"
-  mastodon         :
-  medium           :
-  pinterest        :
-  soundcloud       :
-  steam            :
-  telegram         :
-  tumblr           :
-  twitter          :
-  vine             :
-  weibo            :
-  wikipedia        :
-  xing             :
-  youtube          :
-  zhihu            :
+  artstation:
+  bluesky:
+  facebook:
+  flickr:
+  foursquare:
+  goodreads:
+  google_plus:
+  keybase:
+  instagram:
+  lastfm:
+  linkedin: "busrabyrm"
+  mastodon:
+  medium:
+  pinterest:
+  soundcloud:
+  steam:
+  telegram:
+  tumblr:
+  twitter:
+  vine:
+  weibo:
+  wikipedia:
+  xing:
+  youtube:
+  zhihu:
 
 
+# ==================================================
 # Publication Categories
+# ==================================================
+
 publication_category:
   submitted:
-    title: 'Submitted / Under Review'
+    title: "Submitted / Under Review"
+
   manuscripts:
-    title: 'Journal Articles'
+    title: "Journal Articles"
+
   conferences:
-    title: 'Conference Papers'
+    title: "Conference Papers"
 
 
-# Site Settings
-teaser                   :
-breadcrumbs              : false
-words_per_minute         : 160
-future                   : true
-read_more                : "disabled"
-talkmap_link             : false
+# ==================================================
+# General Site Settings
+# ==================================================
+
+teaser:
+breadcrumbs: false
+words_per_minute: 160
+future: true
+read_more: "disabled"
+talkmap_link: false
 
 comments:
-  provider               :
+  provider:
   disqus:
-    shortname            :
+    shortname:
   discourse:
-    server               :
+    server:
   facebook:
-    appid                :
-    num_posts            :
-    colorscheme          :
+    appid:
+    num_posts:
+    colorscheme:
 
 staticman:
-  allowedFields          : ['name', 'email', 'url', 'message']
-  branch                 : "gh-pages"
-  commitMessage          : "New comment."
-  filename               : comment-{@timestamp}
-  format                 : "yml"
-  moderation             : true
-  path                   : "_data/comments/{options.slug}"
-  requiredFields         : ['name', 'email', 'message']
+  allowedFields: ['name', 'email', 'url', 'message']
+  branch: "gh-pages"
+  commitMessage: "New comment."
+  filename: comment-{@timestamp}
+  format: "yml"
+  moderation: true
+  path: "_data/comments/{options.slug}"
+  requiredFields: ['name', 'email', 'message']
   transforms:
-    email                : "md5"
+    email: "md5"
   generatedFields:
     date:
-      type               : "date"
+      type: "date"
       options:
-        format           : "iso8601"
+        format: "iso8601"
 
 atom_feed:
-  hide                   : false
-  path                   :
+  hide: true
+  path:
 
 
-# SEO Related
-google_site_verification :
-bing_site_verification   :
-alexa_site_verification  :
-yandex_site_verification :
+# ==================================================
+# SEO
+# ==================================================
+
+google_site_verification:
+bing_site_verification:
+alexa_site_verification:
+yandex_site_verification:
 
 
+# ==================================================
 # Social Sharing
+# ==================================================
+
 twitter:
-  username               : &twitter
+  username: &twitter
 
 facebook:
-  username               :
-  app_id                 :
-  publisher              :
+  username:
+  app_id:
+  publisher:
 
-og_image                 :
-og_description           : "Büşra Bayram — Research Assistant and Ph.D. Student in Computer Engineering at Istanbul Technical University"
+og_image:
+og_description: "Büşra Bayram — Research Assistant and Ph.D. Student in Computer Engineering at Istanbul Technical University"
 
 social:
-  type                   : Person
-  name                   : "Büşra Bayram"
+  type: Person
+  name: "Büşra Bayram"
   links:
     - "https://scholar.google.com/citations?user=la2H3tAAAAAJ"
     - "https://github.com/busrabyrm"
     - "https://www.linkedin.com/in/busrabyrm/"
 
 
+# ==================================================
 # Analytics
+# ==================================================
+
 analytics:
-  provider               : "false"
+  provider: false
   google:
-    tracking_id          :
+    tracking_id:
 
 
+# ==================================================
 # Reading Files
+# ==================================================
+
 include:
   - .htaccess
   - _pages
@@ -207,7 +234,10 @@ encoding: "utf-8"
 markdown_ext: "markdown,mkdown,mkdn,mkd,md"
 
 
+# ==================================================
 # Conversion
+# ==================================================
+
 markdown: kramdown
 highlighter: rouge
 lsi: false
@@ -215,7 +245,10 @@ excerpt_separator: "\n\n"
 incremental: false
 
 
+# ==================================================
 # Markdown Processing
+# ==================================================
+
 kramdown:
   input: GFM
   hard_wrap: false
@@ -227,8 +260,12 @@ kramdown:
   enable_coderay: false
 
 
+# ==================================================
 # Collections
+# ==================================================
+
 collections:
+
   teaching:
     output: true
     permalink: /:collection/:path/
@@ -246,7 +283,10 @@ collections:
     permalink: /:collection/:path/
 
 
+# ==================================================
 # Default Page Settings
+# ==================================================
+
 defaults:
 
   # Posts
@@ -257,9 +297,9 @@ defaults:
       layout: single
       author_profile: true
       read_time: true
-      comments: true
-      share: true
-      related: true
+      comments: false
+      share: false
+      related: false
 
   # Pages
   - scope:
@@ -276,8 +316,8 @@ defaults:
     values:
       layout: single
       author_profile: true
-      share: true
-      comments: true
+      share: false
+      comments: false
 
   # Publications
   - scope:
@@ -286,8 +326,8 @@ defaults:
     values:
       layout: single
       author_profile: true
-      share: true
-      comments: true
+      share: false
+      comments: false
 
   # Portfolio
   - scope:
@@ -296,8 +336,8 @@ defaults:
     values:
       layout: single
       author_profile: true
-      share: true
-      comment: true
+      share: false
+      comment: false
 
   # Talks
   - scope:
@@ -306,21 +346,30 @@ defaults:
     values:
       layout: talk
       author_profile: true
-      share: true
+      share: false
 
 
-# Sass/SCSS
+# ==================================================
+# Sass / SCSS
+# ==================================================
+
 sass:
   sass_dir: _sass
   style: compressed
 
 
-# Outputting
+# ==================================================
+# Output Settings
+# ==================================================
+
 permalink: /:categories/:title/
 timezone: Europe/Istanbul
 
 
+# ==================================================
 # Plugins
+# ==================================================
+
 plugins:
   - jekyll-feed
   - jekyll-gist
@@ -330,7 +379,10 @@ plugins:
   - jemoji
 
 
-# Mimic GitHub Pages with --safe
+# ==================================================
+# GitHub Pages Compatibility
+# ==================================================
+
 whitelist:
   - jekyll-feed
   - jekyll-gist
@@ -340,7 +392,10 @@ whitelist:
   - jemoji
 
 
+# ==================================================
 # Archives
+# ==================================================
+
 category_archive:
   type: liquid
   path: /categories/
@@ -350,7 +405,10 @@ tag_archive:
   path: /tags/
 
 
+# ==================================================
 # HTML Compression
+# ==================================================
+
 compress_html:
   clippings: all
   ignore:
