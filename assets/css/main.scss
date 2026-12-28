@@ -988,3 +988,355 @@ html[data-theme="dark"] .academic-author {
     }
 
 }
+
+/* ==========================================
+   21. Academic Service Page
+   ========================================== */
+
+.academic-service {
+
+    --service-accent: var(--academic-accent, #315e85);
+    --service-border: var(--academic-border, #dfe5eb);
+    --service-secondary: var(--academic-secondary, #516174);
+    --service-surface: var(--academic-surface, #f4f7fa);
+
+}
+
+
+/* Introduction */
+
+.academic-service .service-intro {
+
+    color: var(--service-secondary);
+    font-size: 0.95rem;
+    line-height: 1.85;
+    margin-bottom: 1.8rem;
+
+}
+
+
+/* Service Statistics */
+
+.academic-service .service-stats {
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+
+}
+
+.academic-service .service-stat {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 1.4rem 0.8rem;
+
+    border: 1px solid var(--service-border);
+    border-radius: 8px;
+
+    text-align: center;
+
+}
+
+.academic-service .service-stat-icon {
+
+    color: var(--service-accent);
+    font-size: 1.25rem;
+    margin-bottom: 0.6rem;
+
+}
+
+.academic-service .service-stat-number {
+
+    color: var(--service-accent);
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.3;
+
+}
+
+.academic-service .service-stat-label {
+
+    color: var(--service-secondary);
+    font-size: 0.78rem;
+    font-weight: 500;
+    margin-top: 0.35rem;
+
+}
+
+
+/* Section Headings */
+
+.academic-service .service-section {
+
+    margin-bottom: 2.8rem;
+
+}
+
+.academic-service .service-section-heading {
+
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.45;
+
+    padding-bottom: 0.8rem;
+    margin: 0 0 1.4rem;
+
+    border-bottom: 1px solid var(--service-border);
+
+}
+
+
+/* Technical Program Committee List */
+
+.academic-service .service-list {
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+.academic-service .service-item {
+
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+    align-items: start;
+    gap: 1.2rem;
+
+    padding: 1.2rem 0;
+
+    border-bottom: 1px solid var(--service-border);
+
+}
+
+.academic-service .service-item:last-child {
+
+    border-bottom: 0;
+
+}
+
+
+/* Year Label */
+
+.academic-service .service-year {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.4rem 0.5rem;
+
+    border: 1px solid var(--service-border);
+    border-radius: 5px;
+
+    background: var(--service-surface);
+    color: var(--service-accent);
+
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+}
+
+
+/* Service Content */
+
+.academic-service .service-body {
+
+    min-width: 0;
+
+}
+
+.academic-service .service-title {
+
+    display: block;
+
+    color: inherit;
+
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.6;
+
+    margin-bottom: 0.35rem;
+
+    text-decoration: none;
+
+}
+
+.academic-service .service-title:hover {
+
+    color: var(--service-accent);
+    text-decoration: underline;
+
+}
+
+.academic-service .service-title i {
+
+    color: var(--service-secondary);
+    font-size: 0.65rem;
+    margin-left: 0.3rem;
+
+}
+
+.academic-service .service-role {
+
+    color: var(--service-secondary);
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.6;
+
+}
+
+.academic-service .service-meta {
+
+    color: var(--service-secondary);
+    font-size: 0.76rem;
+    line-height: 1.6;
+    margin-top: 0.2rem;
+
+}
+
+
+/* Faculty Service */
+
+.academic-service .faculty-service-list {
+
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+}
+
+.academic-service .faculty-service-card {
+
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+
+    padding: 1.3rem;
+
+    border: 1px solid var(--service-border);
+    border-radius: 8px;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease;
+
+}
+
+.academic-service .faculty-service-card:hover {
+
+    border-color: var(--service-accent);
+    background: var(--service-surface);
+
+}
+
+.academic-service .faculty-service-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 42px;
+    height: 42px;
+
+    background: var(--service-surface);
+    color: var(--service-accent);
+
+    border: 1px solid var(--service-border);
+    border-radius: 7px;
+
+    font-size: 1.1rem;
+
+}
+
+.academic-service .faculty-service-body {
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+.academic-service .faculty-service-period {
+
+    display: inline-block;
+
+    color: var(--service-accent);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    margin-top: 0.65rem;
+
+}
+
+
+/* Responsive Layout */
+
+@media (max-width: 600px) {
+
+    .academic-service .service-stats {
+
+        gap: 0.6rem;
+
+    }
+
+    .academic-service .service-stat {
+
+        padding: 1rem 0.5rem;
+
+    }
+
+    .academic-service .service-stat-number {
+
+        font-size: 1.5rem;
+
+    }
+
+    .academic-service .service-stat-label {
+
+        font-size: 0.7rem;
+
+    }
+
+    .academic-service .service-item {
+
+        grid-template-columns: 52px minmax(0, 1fr);
+        gap: 0.8rem;
+
+    }
+
+    .academic-service .service-title {
+
+        font-size: 0.9rem;
+
+    }
+
+    .academic-service .faculty-service-card {
+
+        padding: 1rem;
+        gap: 0.75rem;
+
+    }
+
+    .academic-service .service-section-heading {
+
+        font-size: 1.2rem;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .academic-service .faculty-service-card {
+
+        transition: none;
+
+    }
+
+}
