@@ -1,3 +1,4 @@
+
 ---
 layout: archive
 title: "Publications"
@@ -6,169 +7,684 @@ author_profile: true
 ---
 
 <style>
-.publications-intro {
-  color: #666;
-  line-height: 1.6;
-  margin-bottom: 2.2rem;
-}
 
-.publications-intro a {
-  font-weight: 600;
-  text-decoration: none;
-}
+  /* ==========================================
+     Publications Page
+     ========================================== */
 
-/* Category heading */
-.publication-category {
-  margin-top: 2.8rem;
-  margin-bottom: 1.5rem;
-}
+  .academic-publications {
+    --pub-accent: var(--academic-accent, #315e85);
+    --pub-border: var(--academic-border, #dfe5eb);
+    --pub-secondary: var(--academic-secondary, #516174);
+    --pub-surface: var(--academic-surface, #f4f7fa);
+  }
 
-.publication-category-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
 
-  color: #777;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  /* Introduction */
 
-  border-bottom: 1px solid #e5e5e5;
-  padding-bottom: 0.65rem;
-}
+  .publications-intro {
+    color: var(--pub-secondary);
+    font-size: 0.95rem;
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
 
-.publication-count {
-  color: #aaa;
-  font-weight: 500;
-  letter-spacing: normal;
-}
+  .scholar-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--pub-accent);
+    text-decoration: none;
+  }
 
-/* Individual publication */
-.publication-item {
-  padding: 0.4rem 0 1.6rem 0;
-  margin-bottom: 1.6rem;
-  border-bottom: 1px solid #eeeeee;
-}
 
-.publication-item:last-child {
-  margin-bottom: 0;
-}
+  /* Publication Statistics */
 
-/* Title */
-.publication-title {
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.4;
-  margin: 0 0 0.55rem 0;
-  color: #333;
-}
+  .publication-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 1.8rem 0;
+  }
 
-/* Citation */
-.publication-citation {
-  color: #666;
-  font-size: 0.88rem;
-  line-height: 1.6;
-  margin: 0 0 0.8rem 0;
-}
+  .publication-stat {
+    padding: 1.1rem 0.75rem;
+    border: 1px solid var(--pub-border);
+    border-radius: 8px;
+    text-align: center;
+  }
 
-/* Links */
-.publication-links {
-  display: flex;
-  gap: 0.55rem;
-  flex-wrap: wrap;
-}
+  .publication-stat-number {
+    display: block;
+    color: var(--pub-accent);
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
 
-.publication-link {
-  display: inline-block;
+  .publication-stat-label {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--pub-secondary);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
 
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
 
-  color: var(--global-link-color);
-  background: #fafafa;
+  /* Publication Filters */
 
-  border: 1px solid var(--global-link-color);
-  border-radius: 4px;
+  .publication-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-bottom: 1.4rem;
+    margin-bottom: 1.8rem;
+    border-bottom: 1px solid var(--pub-border);
+  }
 
-  padding: 0.28rem 0.55rem;
+  .publication-filter {
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--pub-border);
+    border-radius: 6px;
+    color: inherit;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
 
-  text-decoration: none !important;
-  transition: all 0.15s ease;
-}
+  .publication-filter:hover {
+    color: var(--pub-accent);
+    border-color: var(--pub-accent);
+  }
 
-.publication-link:hover {
-  color: #ffffff;
-  background: var(--global-link-color);
-  border-color: var(--global-link-color);
+  .publication-filter.active {
+    background: var(--pub-accent);
+    border-color: var(--pub-accent);
+    color: var(--academic-background, #ffffff);
+  }
 
-  text-decoration: none !important;
-}
+  .filter-count {
+    margin-left: 0.3rem;
+    opacity: 0.8;
+    font-size: 0.7rem;
+  }
 
-/* Mobile */
-@media (max-width: 700px) {
+
+  /* Year Groups */
+
+  .publication-year-group {
+    margin-bottom: 2.3rem;
+  }
+
+  .publication-year {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--pub-accent);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 1.5rem 0 1rem;
+  }
+
+  .publication-year::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--pub-border);
+  }
+
+
+  /* Publication Cards */
+
+  .publication-item {
+    margin-bottom: 1rem;
+    padding: 1.25rem 1.3rem;
+    border: 1px solid var(--pub-border);
+    border-left: 3px solid var(--pub-accent);
+    border-radius: 7px;
+    transition: background-color 0.18s ease;
+  }
+
+  .publication-item:hover {
+    background: var(--pub-surface);
+  }
+
+  .publication-item[hidden],
+  .publication-year-group[hidden],
+  .submitted-section[hidden] {
+    display: none !important;
+  }
+
+
+  /* Publication Category */
+
+  .publication-type {
+    display: inline-block;
+    margin-bottom: 0.65rem;
+    color: var(--pub-accent);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.065em;
+    text-transform: uppercase;
+  }
+
+
+  /* Publication Title */
 
   .publication-title {
-    font-size: 1rem;
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 0 0 0.65rem;
+    color: inherit;
   }
+
+
+  /* Citation */
 
   .publication-citation {
+    color: var(--pub-secondary);
     font-size: 0.84rem;
+    line-height: 1.75;
+    margin: 0 0 0.9rem;
+    overflow-wrap: anywhere;
   }
 
-}
+  .publication-citation strong {
+    color: inherit;
+    font-weight: 700;
+  }
+
+
+  /* Publication Links */
+
+  .publication-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .academic-publications .publication-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--pub-border);
+    border-radius: 5px;
+    color: var(--pub-accent);
+    background: transparent;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.18s ease;
+  }
+
+  .academic-publications .publication-link:hover {
+    background: var(--pub-accent);
+    border-color: var(--pub-accent);
+    color: var(--academic-background, #ffffff);
+    text-decoration: none;
+  }
+
+
+  /* Submitted Publications */
+
+  .submitted-section {
+    margin-top: 2.5rem;
+  }
+
+  .submitted-heading {
+    font-size: 1.35rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--pub-border);
+    padding-bottom: 0.8rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .publication-item[data-category="submitted"] {
+    border-left-color: var(--pub-secondary);
+  }
+
+  .publication-item[data-category="submitted"]
+  .publication-type {
+    color: var(--pub-secondary);
+  }
+
+
+  /* Mobile Layout */
+
+  @media (max-width: 600px) {
+
+    .publication-stats {
+      gap: 0.45rem;
+    }
+
+    .publication-stat {
+      padding: 0.85rem 0.4rem;
+    }
+
+    .publication-stat-number {
+      font-size: 1.4rem;
+    }
+
+    .publication-stat-label {
+      font-size: 0.65rem;
+    }
+
+    .publication-item {
+      padding: 1rem;
+    }
+
+    .publication-title {
+      font-size: 0.95rem;
+    }
+
+    .publication-citation {
+      font-size: 0.8rem;
+    }
+
+    .publication-filter {
+      font-size: 0.7rem;
+      padding: 0.45rem 0.65rem;
+    }
+
+  }
+
 </style>
-
-
-{% if site.author.googlescholar %}
-
-<p class="publications-intro">
-  A complete list of my publications is also available on
-  <a href="{{ site.author.googlescholar }}"
-     target="_blank"
-     rel="noopener">
-    Google Scholar ↗
-  </a>.
-</p>
-
-{% endif %}
 
 
 {% include base_path %}
 
 
-{% if site.publication_category %}
+<!-- ========================================
+     Publication Collections
+     ======================================== -->
 
-  {% for category in site.publication_category %}
+{% assign journal_posts = site.publications
+   | where: "category", "manuscripts" %}
 
-    {% assign category_posts = site.publications
-       | where: "category", category[0]
-       | sort: "date"
-       | reverse %}
+{% assign conference_posts = site.publications
+   | where: "category", "conferences" %}
 
-    {% if category_posts.size > 0 %}
+{% assign submitted_posts = site.publications
+   | where: "category", "submitted"
+   | sort: "date"
+   | reverse %}
 
-      <section class="publication-category">
+{% assign published_posts = site.publications
+   | where_exp: "post", "post.category != 'submitted'"
+   | sort: "date"
+   | reverse %}
 
-        <div class="publication-category-header">
+{% assign year_groups = published_posts
+   | group_by_exp: "post", "post.date | date: '%Y'" %}
 
-          <span>
-            {{ category[1].title }}
-          </span>
 
-          <span class="publication-count">
-            {{ category_posts.size }}
-          </span>
+<div class="academic-publications">
 
-        </div>
+
+  <!-- ========================================
+       Introduction
+       ======================================== -->
+
+  <div class="publications-intro">
+
+    <p>
+      A collection of my research publications, including
+      peer-reviewed journal articles and conference papers.
+    </p>
+
+    {% if site.author.googlescholar %}
+
+      <a class="scholar-link"
+         href="{{ site.author.googlescholar }}"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <i class="ai ai-google-scholar ai-fw"
+           aria-hidden="true"></i>
+
+        View Google Scholar Profile
+
+        <i class="fas fa-external-link-alt"
+           aria-hidden="true"></i>
+
+      </a>
+
+    {% endif %}
+
+  </div>
+
+
+  <!-- ========================================
+       Publication Statistics
+       ======================================== -->
+
+  <div class="publication-stats">
+
+    <div class="publication-stat">
+
+      <span class="publication-stat-number">
+        {{ published_posts.size }}
+      </span>
+
+      <span class="publication-stat-label">
+        Publications
+      </span>
+
+    </div>
+
+
+    <div class="publication-stat">
+
+      <span class="publication-stat-number">
+        {{ journal_posts.size }}
+      </span>
+
+      <span class="publication-stat-label">
+        Journal Articles
+      </span>
+
+    </div>
+
+
+    <div class="publication-stat">
+
+      <span class="publication-stat-number">
+        {{ conference_posts.size }}
+      </span>
+
+      <span class="publication-stat-label">
+        Conference Papers
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================
+       Category Filters
+       ======================================== -->
+
+  <div class="publication-filters"
+       role="group"
+       aria-label="Filter publications">
+
+    <button type="button"
+            class="publication-filter active"
+            data-filter="all"
+            aria-pressed="true">
+
+      All Publications
+
+      <span class="filter-count">
+        {{ published_posts.size }}
+      </span>
+
+    </button>
+
+
+    {% if journal_posts.size > 0 %}
+
+      <button type="button"
+              class="publication-filter"
+              data-filter="manuscripts"
+              aria-pressed="false">
+
+        Journal Articles
+
+        <span class="filter-count">
+          {{ journal_posts.size }}
+        </span>
+
+      </button>
+
+    {% endif %}
+
+
+    {% if conference_posts.size > 0 %}
+
+      <button type="button"
+              class="publication-filter"
+              data-filter="conferences"
+              aria-pressed="false">
+
+        Conference Papers
+
+        <span class="filter-count">
+          {{ conference_posts.size }}
+        </span>
+
+      </button>
+
+    {% endif %}
+
+
+    {% if submitted_posts.size > 0 %}
+
+      <button type="button"
+              class="publication-filter"
+              data-filter="submitted"
+              aria-pressed="false">
+
+        Under Review
+
+        <span class="filter-count">
+          {{ submitted_posts.size }}
+        </span>
+
+      </button>
+
+    {% endif %}
+
+  </div>
+
+
+  <!-- ========================================
+       Published Articles by Year
+       ======================================== -->
+
+  <div class="published-list">
+
+    {% for year in year_groups %}
+
+      <section class="publication-year-group">
+
+        <h2 class="publication-year">
+          {{ year.name }}
+        </h2>
+
+
+        {% for post in year.items %}
+
+          <article class="publication-item"
+                   data-category="{{ post.category }}">
+
+
+            <!-- Publication Type -->
+
+            <div class="publication-type">
+
+              {% case post.category %}
+
+                {% when "manuscripts" %}
+                  Journal Article
+
+                {% when "conferences" %}
+                  Conference Paper
+
+                {% else %}
+                  Publication
+
+              {% endcase %}
+
+            </div>
+
+
+            <!-- Publication Title -->
+
+            <h3 class="publication-title">
+              {{ post.title }}
+            </h3>
+
+
+            <!-- Citation -->
+
+            {% if post.citation %}
+
+              <div class="publication-citation">
+
+                {{ post.citation
+                   | replace: 'Büşra Bayram', '<strong>Büşra Bayram</strong>'
+                   | replace: 'B. Bayram', '<strong>B. Bayram</strong>'
+                   | replace: 'Bayram, B.', '<strong>Bayram, B.</strong>' }}
+
+              </div>
+
+            {% elsif post.venue %}
+
+              <div class="publication-citation">
+                <em>{{ post.venue }}</em>
+                {% if post.date %}
+                  &middot; {{ post.date | date: "%Y" }}
+                {% endif %}
+              </div>
+
+            {% endif %}
+
+
+            <!-- Publication Links -->
+
+            <div class="publication-links">
+
+
+              {% if post.paperurl %}
+
+                <a class="publication-link"
+                   href="{{ post.paperurl }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                  <i class="fas fa-external-link-alt"
+                     aria-hidden="true"></i>
+
+                  Publisher
+
+                </a>
+
+              {% endif %}
+
+
+              {% if post.doi %}
+
+                {% if post.doi contains "://" %}
+                  {% assign doi_url = post.doi %}
+                {% else %}
+                  {% assign doi_url = post.doi
+                     | prepend: "https://doi.org/" %}
+                {% endif %}
+
+                <a class="publication-link"
+                   href="{{ doi_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                  <i class="fas fa-link"
+                     aria-hidden="true"></i>
+
+                  DOI
+
+                </a>
+
+              {% endif %}
+
+
+              {% if post.pdfurl %}
+
+                {% assign pdf_url = post.pdfurl %}
+
+                {% unless pdf_url contains "://" %}
+                  {% assign pdf_url = pdf_url | relative_url %}
+                {% endunless %}
+
+                <a class="publication-link"
+                   href="{{ pdf_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                  <i class="fas fa-file-pdf"
+                     aria-hidden="true"></i>
+
+                  PDF
+
+                </a>
+
+              {% endif %}
+
+
+              {% if post.bibtexurl %}
+
+                {% assign bib_url = post.bibtexurl %}
+
+                {% unless bib_url contains "://" %}
+                  {% assign bib_url = bib_url | relative_url %}
+                {% endunless %}
+
+                <a class="publication-link"
+                   href="{{ bib_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                  <i class="fas fa-quote-right"
+                     aria-hidden="true"></i>
+
+                  BibTeX
+
+                </a>
+
+              {% endif %}
+
+
+            </div>
+
+          </article>
+
+        {% endfor %}
 
       </section>
 
+    {% endfor %}
 
-      {% for post in category_posts %}
+  </div>
 
-        <article class="publication-item">
+
+  <!-- ========================================
+       Submitted / Under Review
+       ======================================== -->
+
+  {% if submitted_posts.size > 0 %}
+
+    <section class="submitted-section" hidden>
+
+      <h2 class="submitted-heading">
+        Submitted / Under Review
+      </h2>
+
+
+      {% for post in submitted_posts %}
+
+        <article class="publication-item"
+                 data-category="submitted">
+
+          <div class="publication-type">
+            Under Review
+          </div>
 
           <h3 class="publication-title">
             {{ post.title }}
@@ -177,9 +693,14 @@ author_profile: true
 
           {% if post.citation %}
 
-            <p class="publication-citation">
-              {{ post.citation }}
-            </p>
+            <div class="publication-citation">
+
+              {{ post.citation
+                 | replace: 'Büşra Bayram', '<strong>Büşra Bayram</strong>'
+                 | replace: 'B. Bayram', '<strong>B. Bayram</strong>'
+                 | replace: 'Bayram, B.', '<strong>Bayram, B.</strong>' }}
+
+            </div>
 
           {% endif %}
 
@@ -191,8 +712,13 @@ author_profile: true
               <a class="publication-link"
                  href="{{ post.paperurl }}"
                  target="_blank"
-                 rel="noopener">
-                IEEE Xplore ↗
+                 rel="noopener noreferrer">
+
+                <i class="fas fa-external-link-alt"
+                   aria-hidden="true"></i>
+
+                Paper
+
               </a>
 
             {% endif %}
@@ -200,11 +726,22 @@ author_profile: true
 
             {% if post.pdfurl %}
 
+              {% assign pdf_url = post.pdfurl %}
+
+              {% unless pdf_url contains "://" %}
+                {% assign pdf_url = pdf_url | relative_url %}
+              {% endunless %}
+
               <a class="publication-link"
-                 href="{{ post.pdfurl }}"
+                 href="{{ pdf_url }}"
                  target="_blank"
-                 rel="noopener">
-                PDF ↓
+                 rel="noopener noreferrer">
+
+                <i class="fas fa-file-pdf"
+                   aria-hidden="true"></i>
+
+                PDF
+
               </a>
 
             {% endif %}
@@ -215,66 +752,101 @@ author_profile: true
 
       {% endfor %}
 
-    {% endif %}
+    </section>
 
-  {% endfor %}
+  {% endif %}
 
-
-{% else %}
-
-
-  {% assign publication_posts = site.publications
-     | sort: "date"
-     | reverse %}
+</div>
 
 
-  {% for post in publication_posts %}
+<!-- ========================================
+     Interactive Publication Filtering
+     ======================================== -->
 
-    <article class="publication-item">
+<script>
 
-      <h3 class="publication-title">
-        {{ post.title }}
-      </h3>
+  (function () {
 
+    const container =
+      document.querySelector('.academic-publications');
 
-      {% if post.citation %}
+    if (!container) return;
 
-        <p class="publication-citation">
-          {{ post.citation }}
-        </p>
+    const filters =
+      container.querySelectorAll('.publication-filter');
 
-      {% endif %}
+    const yearGroups =
+      container.querySelectorAll('.publication-year-group');
 
-
-      <div class="publication-links">
-
-        {% if post.paperurl %}
-
-          <a class="publication-link"
-             href="{{ post.paperurl }}"
-             target="_blank"
-             rel="noopener">
-            IEEE Xplore ↗
-          </a>
-
-        {% endif %}
+    const submittedSection =
+      container.querySelector('.submitted-section');
 
 
-        {% if post.pdfurl %}
+    filters.forEach(function (button) {
 
-          <a class="publication-link"
-             href="{{ post.pdfurl }}"
-             target="_blank"
-             rel="noopener">
-            PDF ↓
-          </a>
+      button.addEventListener('click', function () {
 
-        {% endif %}
+        const selectedCategory = button.dataset.filter;
 
-      </div>
 
-    </article>
+        /* Update active filter */
 
-  {% endfor %}
+        filters.forEach(function (filter) {
 
-{% endif %}        
+          filter.classList.remove('active');
+
+          filter.setAttribute('aria-pressed', 'false');
+
+        });
+
+        button.classList.add('active');
+
+        button.setAttribute('aria-pressed', 'true');
+
+
+        /* Filter published articles */
+
+        yearGroups.forEach(function (group) {
+
+          const publications =
+            group.querySelectorAll('.publication-item');
+
+          let visibleCount = 0;
+
+
+          publications.forEach(function (publication) {
+
+            const category = publication.dataset.category;
+
+            const visible =
+              selectedCategory === 'all' ||
+              selectedCategory === category;
+
+            publication.hidden = !visible;
+
+            if (visible) visibleCount++;
+
+          });
+
+
+          group.hidden = visibleCount === 0;
+
+        });
+
+
+        /* Submitted articles */
+
+        if (submittedSection) {
+
+          submittedSection.hidden =
+            selectedCategory !== 'submitted';
+
+        }
+
+      });
+
+    });
+
+  })();
+
+</script>
